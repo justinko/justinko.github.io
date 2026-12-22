@@ -1,158 +1,289 @@
 ---
+const projects = [
+	{
+		name: 'Commitkin',
+		href: 'https://www.commitkin.com/',
+		description: 'Test package changes against the applications that depend on them before you publish.',
+	},
+	{
+		name: 'CodeTryout',
+		href: 'https://www.codetryout.dev/',
+		description: 'Give every engineering candidate the same take-home assignment, AI model, and budget.',
+	},
+	{
+		name: '4kd',
+		href: 'https://www.4kd.dev/',
+		description: 'Turn an idea for improving an existing app into an interactive prototype you can share.',
+	},
+	{
+		name: 'Curbsite',
+		href: 'https://www.curbsite.ai/',
+		description: 'Create a website for the home you’re selling. Buyers can ask questions and request a showing.',
+	},
+	{
+		name: 'Railtree',
+		href: 'https://www.justinko.dev/railtree/',
+		description: 'Run multiple copies of a Rails app side by side, each with its own databases, sessions, and URL.',
+	},
+];
+
+const title = 'Justin Ko — Software Maker';
+const bio = 'I make things I wish existed.';
+const description = `${bio} Currently building Commitkin, CodeTryout, 4kd, Curbsite, and Railtree.`;
 ---
 
+<!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="Justin Ko — Software engineer focused on Ruby on Rails, AI, and building tools that help developers ship better software." />
-		<meta property="og:title" content="Justin Ko" />
-		<meta property="og:description" content="Justin Ko is a software engineer focused on Ruby on Rails, AI, and building tools that help developers ship better software." />
-		<meta property="og:image" content="https://avatars.githubusercontent.com/u/14007?v=4" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#faf8f1" />
+		<link rel="canonical" href="https://www.justinko.dev/" />
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preload" href="/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
 		<meta property="og:type" content="website" />
-		<title>Justin Ko</title>
+		<meta property="og:url" content="https://www.justinko.dev/" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content="https://www.justinko.dev/justin-ko-preview.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Justin Ko, software maker and full-time agent babysitter" />
+		<meta name="twitter:card" content="summary_large_image" />
 	</head>
 	<body>
-		<main class="landing">
-			<img src="https://avatars.githubusercontent.com/u/14007?v=4" alt="Justin Ko" class="avatar" width="120" height="120" />
-			<p class="bio">Justin Ko is a software engineer focused on <a href="https://rubyonrails.org" target="_blank" rel="noopener noreferrer" class="bio-link">Ruby on Rails</a>, AI, and building <a href="https://www.pullmaster.ai" target="_blank" rel="noopener noreferrer" class="bio-link">tools</a> that help developers ship better software.</p>
-			<nav class="links">
-				<a href="https://github.com/justinko" target="_blank" rel="noopener noreferrer" class="link">GitHub</a>
-				<a href="https://www.linkedin.com/in/jko170/" target="_blank" rel="noopener noreferrer" class="link">LinkedIn</a>
-				<a href="mailto:hello@justinko.dev" class="link">Email</a>
+		<svg width="0" height="0" class="symbols" aria-hidden="true">
+			<symbol id="arrow" viewBox="0 0 24 24">
+				<path d="M5 19 19 5M5 5h14v14" />
+			</symbol>
+		</svg>
+		<main>
+			<header>
+				<img
+					class="portrait"
+					src="/justin-ko.jpg"
+					alt="Justin Ko wearing a sun hat at a café"
+					width="144"
+					height="144"
+					fetchpriority="high"
+				/>
+				<h1>Justin Ko</h1>
+				<p class="subtitle">Software maker. <em>Full-time agent babysitter.</em></p>
+				<p>{bio}</p>
+			</header>
+			<section aria-labelledby="projects">
+				<h2 id="projects">Currently building</h2>
+				<ul>
+					{projects.map(({ name, href, description }) => (
+						<li>
+							<a href={href} target="_blank" rel="noopener noreferrer">
+								<img src={`/projects/${name.toLowerCase()}.svg`} alt="" width="36" height="36" />
+								<span>
+									<strong>{name}</strong>
+									{description}
+								</span>
+								<svg class="arrow" aria-hidden="true"><use href="#arrow" /></svg>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+			<nav aria-label="Contact">
+				<a class="email" href="mailto:hello@justinko.dev">hello@justinko.dev</a>
+				<a href="https://github.com/justinko" target="_blank" rel="noopener noreferrer">
+					GitHub<svg class="arrow" aria-hidden="true"><use href="#arrow" /></svg>
+				</a>
+				<a href="https://www.linkedin.com/in/jko170/" target="_blank" rel="noopener noreferrer">
+					LinkedIn<svg class="arrow" aria-hidden="true"><use href="#arrow" /></svg>
+				</a>
 			</nav>
 		</main>
 	</body>
 </html>
 
 <style>
+	@font-face {
+		font-family: Inter;
+		src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+		font-weight: 100 900;
+		font-display: swap;
+	}
+
+	@font-face {
+		font-family: 'Source Serif';
+		src: url('/fonts/source-serif-4-latin-standard-normal.woff2') format('woff2');
+		font-weight: 200 900;
+		font-display: swap;
+	}
+
+	@font-face {
+		font-family: 'Source Serif';
+		src: url('/fonts/source-serif-4-latin-standard-italic.woff2') format('woff2');
+		font-weight: 200 900;
+		font-style: italic;
+		font-display: swap;
+	}
+
 	:root {
-		--bg-dark: #0a0a0f;
-		--bg-darker: #050508;
-		--text: #e8e8ed;
-		--text-muted: #8888a0;
-		--accent: #f5c518;
-		--card-bg: rgba(255, 255, 255, 0.04);
-		--card-border: rgba(255, 255, 255, 0.08);
+		--paper: #faf8f1;
+		--ink: #211f1b;
+		--body: #504e47;
+		--red: #b83b25;
+		--rule: #d8d3c7;
+		--serif: 'Source Serif', Georgia, serif;
+		background: var(--paper);
+		color: var(--ink);
+		font: 100%/1.5 Inter, Arial, sans-serif;
+		letter-spacing: -.015em;
 	}
 
-	* {
-		box-sizing: border-box;
+	* { box-sizing: border-box }
+	body, h1, h2, p, ul { margin: 0 }
+	.symbols { position: absolute }
+	a { color: inherit; text-decoration: none }
+	a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px }
+	img { display: block }
+
+	main {
+		width: min(88%, 50rem);
+		min-height: 100svh;
+		align-content: center;
+		margin: auto;
+		padding-block: clamp(2.5rem, 6vh, 6rem);
 	}
 
-	html {
-		min-height: 100%;
+	header {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		column-gap: 2rem;
+		font-size: 1.0625rem;
 	}
 
-	body {
-		margin: 0;
-		min-height: 100vh;
-		font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-		background: linear-gradient(
-			135deg,
-			var(--bg-dark) 0%,
-			#0d0d14 25%,
-			#08080c 50%,
-			var(--bg-darker) 75%,
-			var(--bg-dark) 100%
-		);
-		background-size: 400% 400%;
-		animation: gradient-shift 15s ease infinite;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 1.5rem;
-	}
-
-	@keyframes gradient-shift {
-		0%,
-		100% {
-			background-position: 0% 50%;
-		}
-		50% {
-			background-position: 100% 50%;
-		}
-	}
-
-	.landing {
-		text-align: center;
-		max-width: 32rem;
-		padding: 2.5rem 2rem;
-		background: var(--card-bg);
-		backdrop-filter: blur(12px);
-		border-radius: 1.5rem;
-		border: 1px solid var(--card-border);
-		box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-	}
-
-	.avatar {
-		display: block;
-		width: 120px;
-		height: 120px;
-		margin: 0 auto 1.25rem;
+	.portrait {
+		grid-column: 2;
+		grid-row: 1 / 4;
+		align-self: center;
+		width: 144px;
+		height: 144px;
+		object-fit: cover;
+		object-position: 50% 85%;
 		border-radius: 50%;
-		border: 2px solid var(--card-border);
-		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 	}
 
-	.bio {
-		margin: 0 0 2rem;
-		font-size: 1.125rem;
-		color: var(--text-muted);
-		line-height: 1.6;
+	h1 {
+		margin-left: -.055em;
+		font: 540 clamp(4.25rem, 10vw, 5.5rem)/.98 var(--serif);
+		letter-spacing: -.054em;
+		word-spacing: .02em;
 	}
 
-	.bio-link {
-		color: var(--accent);
-		text-decoration: none;
-		transition: color 0.2s ease, text-decoration 0.2s ease;
+	header p {
+		margin-top: .75rem;
+		text-wrap: pretty;
 	}
 
-	.bio-link:hover {
+	.subtitle {
+		font: 450 clamp(1.25rem, 3.05vw, 1.5rem)/1.2 var(--serif);
+		letter-spacing: -.025em;
+	}
+
+	.email {
 		text-decoration: underline;
+		text-underline-offset: .22em;
+		text-decoration-thickness: 1px;
+		text-decoration-color: var(--red);
 	}
 
-	.links {
+	section { margin-top: 2.25rem }
+	h2 {
+		font-size: .71875rem;
+		font-weight: 650;
+		letter-spacing: .15em;
+		text-transform: uppercase;
+		color: var(--red);
+		margin-bottom: .8rem;
+	}
+
+	ul { padding: 0; list-style: none; border-bottom: 1px solid var(--rule) }
+	li { border-top: 1px solid var(--rule) }
+
+	li a {
+		display: grid;
+		grid-template-columns: 2.25rem 1fr 1.25rem;
+		align-items: start;
+		gap: 1.15rem;
+		padding: 1.125rem 0;
+		font-size: .96875rem;
+		line-height: 1.45;
+		color: var(--body);
+		text-wrap: balance;
+	}
+
+	li img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; margin-top: .15rem }
+	strong {
+		display: block;
+		margin-bottom: .2rem;
+		font: 600 1.5rem/1.1 var(--serif);
+		letter-spacing: -.035em;
+		color: var(--ink);
+	}
+
+	.arrow {
+		width: 1em;
+		height: 1em;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.7;
+	}
+
+	li .arrow { width: 100%; height: auto; aspect-ratio: 1; margin-top: .24rem }
+
+	nav {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.75rem;
-		justify-content: center;
+		align-items: center;
+		gap: .25rem 1.5rem;
+		margin-top: 1.25rem;
 	}
 
-	.link {
-		display: inline-block;
-		padding: 0.6rem 1.25rem;
-		font-size: 0.95rem;
-		font-weight: 600;
-		color: var(--text);
-		text-decoration: none;
-		background: transparent;
-		border: 1px solid var(--card-border);
-		border-radius: 9999px;
-		transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+	nav a {
+		display: inline-flex;
+		align-items: center;
+		gap: .25em;
+		min-height: 44px;
+		font-size: .95rem;
+		font-weight: 500;
 	}
 
-	.link:hover {
-		transform: translateY(-2px);
-		border-color: var(--accent);
-		box-shadow: 0 0 20px rgba(245, 197, 24, 0.3);
-		color: var(--accent);
+	nav .email { margin-right: auto; font-size: 1.0625rem }
+	a:hover, a:focus-visible, a:is(:hover, :focus-visible) strong { color: var(--red) }
+	a:is(:hover, :focus-visible) .arrow { transform: translate(2px, -2px) }
+
+	@media (prefers-reduced-motion: no-preference) {
+		a, strong, .arrow { transition: color .18s, transform .18s }
 	}
 
-	@media (max-width: 480px) {
-		.landing {
-			padding: 2rem 1.5rem;
-		}
+	@media (max-height: 850px) {
+		main { padding-block: 2rem }
+		li a { padding-block: .9rem }
+		nav { margin-top: .8rem }
+	}
 
-		.links {
-			flex-direction: column;
-		}
-
-		.link {
-			width: 100%;
-		}
+	@media (max-width: 600px) {
+		header { font-size: 1rem; column-gap: .75rem }
+		.portrait { grid-row: 1; width: 72px; height: 72px }
+		h1 { align-self: center; font-size: clamp(3.25rem, 16vw, 4.25rem) }
+		header p { grid-column: 1 / -1 }
+		.subtitle { font-size: clamp(1.375rem, 5.8vw, 1.5rem) }
+		em { display: block }
+		section { margin-top: 2rem }
+		li a { grid-template-columns: 1.875rem 1fr 1rem; gap: .75rem; font-size: .9375rem }
+		strong { font-size: 1.375rem }
+		nav { column-gap: 1.4rem }
+		.email { width: 100% }
 	}
 </style>
